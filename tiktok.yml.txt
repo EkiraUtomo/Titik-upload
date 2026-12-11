@@ -1,0 +1,20 @@
+name: Auto-post TikTok Quote
+
+on:
+  schedule:
+    # Runs 20 days/month at 13:00 UTC (20:00 WIB) to stay within bundle.social's 20 free posts/month
+    - cron: '0 13 1,2,4,5,7,8,10,11,13,14,16,17,19,20,22,23,25,26,28,29 * *'
+  workflow_dispatch:
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pillow numpy requests
+      - env:
+          BUNDLE_API_KEY: ${{ secrets.BUNDLE_API_KEY }}
+        run: python post_quote.py
